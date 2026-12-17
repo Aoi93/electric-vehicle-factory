@@ -27,7 +27,7 @@ variable "aws_profile" {
 # Các origin được phép gọi Function URL (CORS). Thêm domain riêng vào đây khi có.
 variable "extra_origins" {
   type    = list(string)
-  default = ["https://aoi93.github.io"]
+  default = ["https://aoi93.github.io", "https://xedientg.com.vn"]
 }
 
 # Tên tham số SSM đã tạo sẵn bằng tay (không để token trong state).

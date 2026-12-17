@@ -16,7 +16,8 @@ async function getZaloConf() {
   return zaloConf;
 }
 
-const ROLES = ["hoc-sinh", "sinh-vien", "phu-huynh", "khac"];
+const ROLE_LABEL = { "hoc-sinh": "Học sinh", "sinh-vien": "Sinh viên", "nguoi-di-lam": "Người đi làm", "phu-huynh": "Phụ huynh", khac: "Khác" };
+const ROLES = Object.keys(ROLE_LABEL);
 const json = (statusCode, body) => ({
   statusCode,
   headers: { "Content-Type": "application/json" },
@@ -62,7 +63,7 @@ export const handler = async (event) => {
       `SĐT: ${lead.phone}`,
       lead.email && `Email: ${lead.email}`,
       `Mẫu xe: ${lead.product}`,
-      `Đối tượng: ${lead.role}`,
+      `Đối tượng: ${ROLE_LABEL[lead.role]}`,
       lead.note && `Ghi chú: ${lead.note}`,
     ].filter(Boolean).join("\n");
     const res = await fetch(`https://bot-api.zaloplatforms.com/bot${token}/sendMessage`, {
