@@ -35,6 +35,7 @@
       <a href="#san-pham">Sản phẩm</a>
       <a href="#uu-dai">Ưu đãi</a>
       <a href="#dai-ly">Đại lý</a>
+      <a href="#tuyen-dai-ly">Tuyển đại lý</a>
       <a href="#faq">Hỏi đáp</a>
       <a class="btn small" href="#tu-van">Nhận tư vấn</a>
     </nav>
@@ -77,10 +78,57 @@
       <div id="dealer-list" class="grid"></div>
     </section>
 
+        <section id="tuyen-dai-ly" class="section alt">
+      <div class="inner">
+        <h2>Tuyển đại lý toàn quốc</h2>
+        <p>TG đang mở rộng hệ thống đại lý tại các tỉnh, thành phố trên cả nước. Dù bạn là cá nhân hay doanh nghiệp, đã có hay chưa có cửa hàng, hãy để lại thông tin để chúng tôi liên hệ trao đổi.</p>
+        <div class="grid three">
+          <div class="card"><h3>🤝 Chính sách cho đại lý</h3><p>Liên hệ để nhận chính sách giá và chiết khấu chi tiết.</p></div>
+          <div class="card"><h3>🎓 Hỗ trợ bán hàng</h3><p>Hướng dẫn sản phẩm, quy trình bán hàng và bảo hành.</p></div>
+          <div class="card"><h3>📣 Hỗ trợ thương hiệu</h3><p>Hình ảnh, tài liệu quảng bá để mở bán nhanh.</p></div>
+        </div>
+        <h3 class="form-title">Đăng ký làm đại lý</h3>
+        <form id="agent-form" novalidate>
+          <input type="hidden" name="type" value="dai-ly">
+          <label>Họ và tên
+            <input name="name" required maxlength="100" autocomplete="name">
+          </label>
+          <label>Số điện thoại
+            <input name="phone" required inputmode="tel" maxlength="15" autocomplete="tel" placeholder="09xx xxx xxx">
+          </label>
+          <label>Email (không bắt buộc)
+            <input name="email" type="email" maxlength="120" autocomplete="email">
+          </label>
+          <label>Tỉnh, thành phố muốn mở đại lý
+            <input name="province" list="province-list" required maxlength="60" placeholder="Chọn hoặc gõ tên">
+            <datalist id="province-list"></datalist>
+          </label>
+          <label>Khu vực, địa chỉ dự kiến (không bắt buộc)
+            <input name="area" maxlength="200" placeholder="Ví dụ: Quận Cầu Giấy, số nhà, tên đường">
+          </label>
+          <label>Mặt bằng (không bắt buộc)
+            <select name="business">
+              <option value="">Chọn</option>
+              <option value="co-cua-hang">Đã có cửa hàng, mặt bằng</option>
+              <option value="chua-co">Chưa có mặt bằng</option>
+              <option value="doanh-nghiep">Doanh nghiệp, công ty</option>
+            </select>
+          </label>
+          <label>Ghi chú
+            <textarea name="note" rows="3" maxlength="500" placeholder="Kinh nghiệm kinh doanh, dự định khai trương..."></textarea>
+          </label>
+          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Gửi đăng ký đại lý</button>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
     <section id="tu-van" class="section">
       <h2>Đăng ký tư vấn</h2>
       <p>Để lại thông tin, chúng tôi sẽ gọi lại trong vòng 24 giờ.</p>
       <form id="lead-form" novalidate>
+        <input type="hidden" name="type" value="tu-van">
         <label>Họ và tên
           <input name="name" required maxlength="100" autocomplete="name">
         </label>
@@ -108,7 +156,7 @@
         </label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">Gửi đăng ký</button>
-        <p id="form-msg" role="status"></p>
+        <p class="form-msg" role="status"></p>
       </form>
     </section>
 

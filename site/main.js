@@ -58,41 +58,52 @@ for (const p of PRODUCTS) {
 select.add(new Option("Chưa chọn, cần tư vấn", "chua-chon"), 0);
 select.value = "chua-chon";
 
-const form = document.getElementById("lead-form");
-const msg = document.getElementById("form-msg");
+const PROVINCES = ["Hà Nội","TP. Hồ Chí Minh","Hải Phòng","Đà Nẵng","Cần Thơ","Huế","Tuyên Quang","Lào Cai","Thái Nguyên","Phú Thọ","Bắc Ninh","Hưng Yên","Ninh Bình","Quảng Trị","Quảng Ngãi","Gia Lai","Khánh Hòa","Lâm Đồng","Đắk Lắk","Đồng Nai","Tây Ninh","Vĩnh Long","Đồng Tháp","Cà Mau","An Giang","Cao Bằng","Lạng Sơn","Lai Châu","Điện Biên","Sơn La","Quảng Ninh","Thanh Hóa","Nghệ An","Hà Tĩnh"];
+const provinceList = document.getElementById("province-list");
+for (const p of PROVINCES) provinceList.appendChild(new Option(p));
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const data = Object.fromEntries(new FormData(form));
-  data.phone = data.phone.replace(/[\s.\-]/g, "");
+// Dùng chung cho form tư vấn và form đăng ký đại lý.
+function bindForm(form, { extraCheck, onSent } = {}) {
+  const msg = form.querySelector(".form-msg");
+  const show = (text, cls) => {
+    msg.textContent = text;
+    msg.className = `form-msg ${cls}`;
+  };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    data.phone = data.phone.replace(/[\s.\-]/g, "");
 
-  if (!data.name.trim()) return show("Vui lòng nhập họ tên.", "err");
-  if (!/^(0|\+84)\d{9,10}$/.test(data.phone)) return show("Số điện thoại chưa đúng.", "err");
+    if (!data.name.trim()) return show("Vui lòng nhập họ tên.", "err");
+    if (!/^(0|\+84)\d{9,10}$/.test(data.phone)) return show("Số điện thoại chưa đúng.", "err");
+    const problem = extraCheck && extraCheck(data);
+    if (problem) return show(problem, "err");
 
-  const btn = form.querySelector("button");
-  btn.disabled = true;
-  show("Đang gửi...", "");
-  try {
-    const res = await fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(data),
-    });
-    if (!res.ok) throw new Error(res.status);
-    form.reset();
-    select.value = "chua-chon";
-    show("Cảm ơn bạn! Chúng tôi sẽ liên hệ trong 24 giờ.", "ok");
-  } catch {
-    show("Gửi chưa được. Vui lòng thử lại hoặc gọi hotline.", "err");
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-function show(text, cls) {
-  msg.textContent = text;
-  msg.className = cls;
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true;
+    show("Đang gửi...", "");
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      if (onSent) onSent();
+      show("Cảm ơn bạn! Chúng tôi sẽ liên hệ trong 24 giờ.", "ok");
+    } catch {
+      show("Gửi chưa được. Vui lòng thử lại hoặc gọi hotline.", "err");
+    } finally {
+      btn.disabled = false;
+    }
+  });
 }
+
+bindForm(document.getElementById("lead-form"), { onSent: () => (select.value = "chua-chon") });
+bindForm(document.getElementById("agent-form"), {
+  extraCheck: (d) => (d.province.trim() ? "" : "Vui lòng nhập tỉnh, thành phố muốn mở đại lý."),
+});
 
 // ---- Tìm đại lý ----
 const fold = (t) =>

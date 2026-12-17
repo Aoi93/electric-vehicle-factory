@@ -18,6 +18,8 @@ async function getZaloConf() {
 
 const ROLE_LABEL = { "hoc-sinh": "Học sinh", "sinh-vien": "Sinh viên", "nguoi-di-lam": "Người đi làm", "phu-huynh": "Phụ huynh", khac: "Khác" };
 const ROLES = Object.keys(ROLE_LABEL);
+const BUSINESS_LABEL = { "co-cua-hang": "Đã có cửa hàng/mặt bằng", "chua-co": "Chưa có mặt bằng", "doanh-nghiep": "Doanh nghiệp/công ty" };
+const TYPES = ["tu-van", "dai-ly"];
 const json = (statusCode, body) => ({
   statusCode,
   headers: { "Content-Type": "application/json" },
@@ -38,14 +40,23 @@ export const handler = async (event) => {
   // Honeypot: bot điền ô ẩn thì giả vờ thành công.
   if (clean(b.website, 10)) return json(200, { ok: true });
 
+  const type = TYPES.includes(b.type) ? b.type : "tu-van";
   const lead = {
+    type,
     name: clean(b.name, 100),
     phone: clean(b.phone, 15).replace(/[\s.\-]/g, ""),
     email: clean(b.email, 120),
-    product: clean(b.product, 40),
-    role: ROLES.includes(b.role) ? b.role : "khac",
     note: clean(b.note, 500),
   };
+  if (type === "tu-van") {
+    lead.product = clean(b.product, 40);
+    lead.role = ROLES.includes(b.role) ? b.role : "khac";
+  } else {
+    lead.province = clean(b.province, 60);
+    lead.area = clean(b.area, 200);
+    lead.business = Object.keys(BUSINESS_LABEL).includes(b.business) ? b.business : "";
+    if (!lead.province) return json(400, { error: "invalid input" });
+  }
   if (!lead.name || !/^(0|\+84)\d{9,10}$/.test(lead.phone)) return json(400, { error: "invalid input" });
   if (lead.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) return json(400, { error: "invalid email" });
 
@@ -57,15 +68,27 @@ export const handler = async (event) => {
 
   try {
     const { token, chatId } = await getZaloConf();
-    const text = [
-      "🛵 Khách mới đăng ký tư vấn",
-      `Tên: ${lead.name}`,
-      `SĐT: ${lead.phone}`,
-      lead.email && `Email: ${lead.email}`,
-      `Mẫu xe: ${lead.product}`,
-      `Đối tượng: ${ROLE_LABEL[lead.role]}`,
-      lead.note && `Ghi chú: ${lead.note}`,
-    ].filter(Boolean).join("\n");
+    const text = (type === "dai-ly"
+      ? [
+          "🏪 Đăng ký làm ĐẠI LÝ",
+          `Tên: ${lead.name}`,
+          `SĐT: ${lead.phone}`,
+          lead.email && `Email: ${lead.email}`,
+          `Tỉnh/Thành phố: ${lead.province}`,
+          lead.area && `Khu vực/địa chỉ dự kiến: ${lead.area}`,
+          lead.business && `Mặt bằng: ${BUSINESS_LABEL[lead.business]}`,
+          lead.note && `Ghi chú: ${lead.note}`,
+        ]
+      : [
+          "🛵 Khách mới đăng ký tư vấn",
+          `Tên: ${lead.name}`,
+          `SĐT: ${lead.phone}`,
+          lead.email && `Email: ${lead.email}`,
+          `Mẫu xe: ${lead.product}`,
+          `Đối tượng: ${ROLE_LABEL[lead.role]}`,
+          lead.note && `Ghi chú: ${lead.note}`,
+        ]
+    ).filter(Boolean).join("\n");
     const res = await fetch(`https://bot-api.zaloplatforms.com/bot${token}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
