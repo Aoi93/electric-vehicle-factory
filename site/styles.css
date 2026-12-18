@@ -55,3 +55,11 @@ footer{text-align:center;padding:2rem 1rem;background:var(--navy);color:#cbd5e1;
 .news h3{margin:.1rem 0;font-size:1.05rem;line-height:1.4;color:var(--navy)}
 .news .meta{margin-top:auto;font-size:.85rem;color:#64748b}
 @media(min-width:700px){.product h3{min-height:2.8em}}
+.gallery{display:flex;gap:.5rem;margin:0 0 .5rem}
+.gallery button{padding:0;width:64px;height:70px;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#e3eaf6}
+.gallery button img{display:block;width:100%;height:100%;object-fit:cover}
+.gallery button[aria-pressed="true"]{border-color:var(--red)}
+.swatches{display:flex;align-items:center;gap:.5rem;margin:0 0 .5rem}
+.swatch{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #94a3b8;cursor:pointer}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--navy)}
+.swatch-label{font-size:.9rem;color:#475569;margin-left:.25rem}

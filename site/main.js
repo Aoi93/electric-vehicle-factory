@@ -2,58 +2,122 @@
 const FORM_ENDPOINT = "https://eeoou3ycjo54gomwqjwc35e5cy0jldjx.lambda-url.ap-southeast-1.on.aws/";
 
 // Danh sách xe. Giá và thông số chưa có nên để "Liên hệ"; thêm trường `specs: [...]` khi có dữ liệu thật.
+// `images`: nhiều ảnh của cùng một mẫu (xem bằng ảnh nhỏ). `variants`: các màu khác nhau của cùng một mẫu.
+const IMG = { w: 800, h: 875 };
 const PRODUCTS = [
-  { id: "ga-den-nham-1", name: "Xe ga điện đen nhám 1", img: "images/products/den-nham-1.webp", w: 800, h: 875 },
-  { id: "ga-den-nham-2", name: "Xe ga điện đen nhám 2", img: "images/products/den-nham-2.webp", w: 800, h: 875 },
-  { id: "ga-den-nham-3", name: "Xe ga điện đen nhám 3", img: "images/products/den-nham-3.webp", w: 800, h: 875 },
-  { id: "ga-do-do", name: "Xe ga điện đỏ đô + túi da", img: "images/products/do-do.webp", w: 800, h: 875 },
-  { id: "ga-xam-nham", name: "Xe ga điện xám + túi da", img: "images/products/xam-nham.webp", w: 800, h: 875 },
+  {
+    id: "ga-den-nham",
+    name: "Xe ga điện đen nhám",
+    images: [
+      { src: "images/products/den-nham-1.webp" },
+      { src: "images/products/den-nham-2.webp" },
+      { src: "images/products/den-nham-3.webp" },
+    ],
+  },
+  {
+    id: "ga-tui-da",
+    name: "Xe ga điện kèm túi da",
+    variants: [
+      { id: "ga-tui-da-do", label: "Đỏ đô", color: "#7a1022", src: "images/products/do-do.webp" },
+      { id: "ga-tui-da-xam", label: "Xám nhám", color: "#8a8d92", src: "images/products/xam-nham.webp" },
+    ],
+  },
 ];
 
 const list = document.getElementById("products");
 const select = document.getElementById("product-select");
 
-for (const p of PRODUCTS) {
+function makeCard(p) {
   const card = document.createElement("div");
   card.className = "card product";
+  const first = p.images ? p.images[0].src : p.variants[0].src;
+  let optionId = p.variants ? p.variants[0].id : p.id;
 
   const thumb = document.createElement("div");
   thumb.className = "thumb";
   const img = document.createElement("img");
-  img.src = p.img;
-  img.alt = `${p.name} tại showroom TG Bike`;
-  img.width = p.w;
-  img.height = p.h;
-  img.loading = "lazy";
+  img.width = IMG.w;
+  img.height = IMG.h;
   img.decoding = "async";
+  img.loading = "lazy";
   thumb.appendChild(img);
+  const show = (src, alt) => {
+    img.src = src;
+    img.alt = `${alt} tại showroom TG Bike`;
+  };
+  show(first, p.name);
 
   const h = document.createElement("h3");
   h.textContent = p.name;
+  card.append(thumb, h);
+
+  if (p.images && p.images.length > 1) {
+    const strip = document.createElement("div");
+    strip.className = "gallery";
+    p.images.forEach((im, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", `Xem ảnh ${i + 1} của ${p.name}`);
+      b.setAttribute("aria-pressed", String(i === 0));
+      const t = document.createElement("img");
+      t.src = im.src;
+      t.alt = "";
+      t.width = 64;
+      t.height = 70;
+      t.loading = "lazy";
+      b.appendChild(t);
+      b.addEventListener("click", () => {
+        show(im.src, p.name);
+        strip.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      });
+      strip.appendChild(b);
+    });
+    card.appendChild(strip);
+  }
+
+  if (p.variants) {
+    const row = document.createElement("div");
+    row.className = "swatches";
+    const label = document.createElement("span");
+    label.className = "swatch-label";
+    label.setAttribute("aria-live", "polite");
+    label.textContent = `Màu: ${p.variants[0].label}`;
+    p.variants.forEach((v, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "swatch";
+      b.style.background = v.color;
+      b.title = v.label;
+      b.setAttribute("aria-label", `Chọn màu ${v.label}`);
+      b.setAttribute("aria-pressed", String(i === 0));
+      b.addEventListener("click", () => {
+        show(v.src, `${p.name} màu ${v.label}`);
+        label.textContent = `Màu: ${v.label}`;
+        optionId = v.id;
+        row.querySelectorAll(".swatch").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      });
+      row.appendChild(b);
+    });
+    row.appendChild(label);
+    card.appendChild(row);
+  }
+
   const price = document.createElement("div");
   price.className = "price";
   price.textContent = p.price || "Liên hệ báo giá";
-
   const cta = document.createElement("a");
   cta.className = "btn small";
   cta.href = "#tu-van";
   cta.textContent = "Nhận tư vấn mẫu này";
-  cta.addEventListener("click", () => (select.value = p.id));
+  cta.addEventListener("click", () => (select.value = optionId));
+  card.append(price, cta);
+  return card;
+}
 
-  card.append(thumb, h, price);
-  if (p.specs && p.specs.length) {
-    const ul = document.createElement("ul");
-    for (const t of p.specs) {
-      const li = document.createElement("li");
-      li.textContent = t;
-      ul.appendChild(li);
-    }
-    card.appendChild(ul);
-  }
-  card.appendChild(cta);
-  list.appendChild(card);
-
-  select.add(new Option(p.name, p.id));
+for (const p of PRODUCTS) {
+  list.appendChild(makeCard(p));
+  if (p.variants) for (const v of p.variants) select.add(new Option(`${p.name} – ${v.label}`, v.id));
+  else select.add(new Option(p.name, p.id));
 }
 select.add(new Option("Chưa chọn, cần tư vấn", "chua-chon"), 0);
 select.value = "chua-chon";
