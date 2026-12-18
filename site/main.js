@@ -166,3 +166,36 @@ fetch("dealers.json")
 
 provinceSel.addEventListener("change", renderDealers);
 dealerQ.addEventListener("input", renderDealers);
+
+// ---- Tin tức: liên kết tới bài viết của các báo (chỉ tiêu đề + nguồn + ngày, không sao chép nội dung) ----
+const NEWS = [
+  { cat: "env", tag: "Môi trường", title: "Xe điện có thể phát thải vòng đời thấp hơn 73% xe xăng", source: "VnExpress", url: "https://vnexpress.net/xe-dien-co-the-phat-thai-vong-doi-thap-hon-73-xe-xang-5115799.html" },
+  { cat: "env", tag: "Môi trường", title: "Ô tô điện lần đầu vượt tổng doanh số xe xăng và diesel tại EU", source: "Dân trí", date: "2026-11-02", url: "https://dantri.com.vn/o-to-xe-may/o-to-dien-lan-dau-vuot-tong-doanh-so-xe-xang-va-diesel-tai-eu-20261102115029803.htm" },
+  { cat: "benefit", tag: "Lợi ích", title: "Anh: Ô tô xăng cũ gặp nhiều vấn đề nghiêm trọng hơn ô tô điện cũ", source: "Dân trí", date: "2026-11-30", url: "https://dantri.com.vn/o-to-xe-may/anh-o-to-xang-cu-gap-nhieu-van-de-nghiem-trong-hon-o-to-dien-cu-20261130133907112.htm" },
+  { cat: "tech", tag: "Công nghệ", title: "Chủ xe điện không quá lo về pin, nhưng vẫn tồn tại nhiều hiểu lầm", source: "Dân trí", date: "2026-11-20", url: "https://dantri.com.vn/o-to-xe-may/chu-xe-dien-khong-qua-lo-ve-pin-nhung-van-ton-tai-nhieu-hieu-lam-20261120171624042.htm" },
+  { cat: "tech", tag: "Công nghệ", title: "Ô tô điện có thể trở thành “pin di động” nhờ công nghệ mới", source: "Dân trí", date: "2026-12-03", url: "https://dantri.com.vn/o-to-xe-may/o-to-dien-co-the-tro-thanh-pin-di-dong-nho-cong-nghe-moi-20261203132237954.htm" },
+  { cat: "tech", tag: "Công nghệ", title: "Sạc nhanh xe điện sẽ đỡ tốn tiền hơn sạc chậm", source: "VnExpress", date: "2024-08-28", url: "https://vnexpress.net/sac-nhanh-xe-dien-se-do-ton-tien-hon-sac-cham-4786410.html" },
+  { cat: "tech", tag: "Công nghệ", title: "Mô tô điện chạy 299km/lần sạc, tiết kiệm chi phí nhờ thiết kế pin đặc biệt", source: "24h", date: "2026-12-15", url: "https://www.24h.com.vn/xe-may-xe-dap/mo-to-dien-chay-299km-lan-sac-tiet-kiem-chi-phi-nho-thiet-ke-pin-dac-biet-c748a1819292.html" },
+  { cat: "use", tag: "Sử dụng", title: "Những lưu ý an toàn khi dùng xe điện", source: "VnExpress", date: "2025-07-09", url: "https://vnexpress.net/nhung-luu-y-an-toan-khi-dung-xe-dien-4911573.html" },
+  { cat: "use", tag: "Sử dụng", title: "Các yếu tố ảnh hưởng độ bền và an toàn của xe máy điện", source: "VnExpress", date: "2024-10-04", url: "https://vnexpress.net/cac-yeu-to-anh-huong-do-ben-va-an-toan-cua-xe-may-dien-4799761.html" },
+];
+
+const newsList = document.getElementById("news-list");
+for (const n of NEWS) {
+  const a = document.createElement("a");
+  a.className = "card news";
+  a.href = n.url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  const tag = document.createElement("span");
+  tag.className = `tag ${n.cat}`;
+  tag.textContent = n.tag;
+  const h = document.createElement("h3");
+  h.textContent = n.title;
+  const meta = document.createElement("span");
+  meta.className = "meta";
+  const d = n.date ? n.date.split("-").reverse().join("/") : "";
+  meta.textContent = [n.source, d].filter(Boolean).join(" · ") + " ↗";
+  a.append(tag, h, meta);
+  newsList.appendChild(a);
+}

@@ -47,3 +47,10 @@ footer{text-align:center;padding:2rem 1rem;background:var(--navy);color:#cbd5e1;
 .product .btn{margin-top:auto}
 .section.alt>.inner{max-width:960px}
 .form-title{margin:2rem 0 1rem;font-size:1.25rem;color:var(--navy)}
+.news{display:flex;flex-direction:column;gap:.5rem;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+.news:hover,.news:focus-visible{border-color:var(--navy);box-shadow:0 4px 14px rgba(2,25,69,.12)}
+.news .tag{align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#fff;background:var(--navy);border-radius:999px;padding:.15rem .6rem}
+.news .tag.env{background:#0f766e}
+.news .tag.benefit{background:var(--red)}
+.news h3{margin:.1rem 0;font-size:1.05rem;line-height:1.4;color:var(--navy)}
+.news .meta{margin-top:auto;font-size:.85rem;color:#64748b}
