@@ -192,14 +192,56 @@ function renderDealers() {
   for (const d of rows) {
     const card = document.createElement("div");
     card.className = "card dealer";
+
+    if (d.photos && d.photos.length) {
+      const frame = document.createElement("div");
+      frame.className = "dealer-photo";
+      const big = document.createElement("img");
+      big.src = d.photos[0];
+      big.alt = `${d.name}`;
+      big.loading = "lazy";
+      big.decoding = "async";
+      frame.appendChild(big);
+      card.appendChild(frame);
+      if (d.photos.length > 1) {
+        const strip = document.createElement("div");
+        strip.className = "gallery";
+        d.photos.forEach((src, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-label", `Xem ảnh ${i + 1} của ${d.name}`);
+          btn.setAttribute("aria-pressed", String(i === 0));
+          const t = document.createElement("img");
+          t.src = src;
+          t.alt = "";
+          t.loading = "lazy";
+          btn.appendChild(t);
+          btn.addEventListener("click", () => {
+            big.src = src;
+            strip.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === btn)));
+          });
+          strip.appendChild(btn);
+        });
+        card.appendChild(strip);
+      }
+    }
+
     const h = document.createElement("h3");
     h.textContent = d.name;
+    card.appendChild(h);
+
     const addr = document.createElement("p");
     addr.className = "meta";
     addr.textContent = `📍 ${d.address}`;
-    const hours = document.createElement("p");
-    hours.className = "meta";
-    hours.textContent = `🕒 ${d.hours}`;
+    card.appendChild(addr);
+
+    if (d.hours) {
+      const hours = document.createElement("p");
+      hours.className = "meta";
+      hours.textContent = `🕒 ${d.hours}`;
+      card.appendChild(hours);
+    }
+
     const actions = document.createElement("div");
     actions.className = "actions";
     const tel = document.createElement("a");
@@ -211,7 +253,7 @@ function renderDealers() {
     map.rel = "noopener noreferrer";
     map.textContent = "Chỉ đường";
     actions.append(tel, map);
-    card.append(h, addr, hours, actions);
+    card.appendChild(actions);
     dealerList.appendChild(card);
   }
 }

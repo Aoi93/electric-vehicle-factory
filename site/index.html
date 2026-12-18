@@ -32,9 +32,10 @@
   <header class="nav">
     <a class="logo" href="#" aria-label="TG Bike - về đầu trang"><img src="logo-sm.png" alt="TG Bike" width="91" height="40"></a>
     <nav>
+      <a href="#nha-may">Nhà máy</a>
+      <a href="#dai-ly">Đại lý</a>
       <a href="#san-pham">Sản phẩm</a>
       <a href="#uu-dai">Ưu đãi</a>
-      <a href="#dai-ly">Đại lý</a>
       <a href="#tuyen-dai-ly">Tuyển đại lý</a>
       <a href="#tin-tuc">Tin tức</a>
       <a href="#faq">Hỏi đáp</a>
@@ -47,6 +48,32 @@
       <h1>Di chuyển nhẹ nhàng,<br>tiết kiệm mỗi ngày</h1>
       <p>Xe điện nhỏ gọn, an toàn, giá phù hợp với mọi người: đi học, đi làm, đi chợ. Có ưu đãi riêng và hỗ trợ trả góp.</p>
       <a class="btn" href="#tu-van">Đăng ký tư vấn miễn phí</a>
+    </section>
+
+    <section id="nha-may" class="section">
+      <h2>Nhà máy lắp ráp TG Bike</h2>
+      <p>TG Bike là đơn vị lắp ráp xe điện. Xe được lắp ráp tại nhà máy của chúng tôi, sau đó phân phối đến hệ thống đại lý trên toàn quốc.</p>
+      <div class="grid three">
+        <div class="card"><h3>🏭 Tự lắp ráp</h3><p>Chủ động quy trình lắp ráp xe tại nhà máy.</p></div>
+        <div class="card"><h3>📍 Phân phối toàn quốc</h3><p>Mạng lưới đại lý tại nhiều tỉnh, thành phố và đang tiếp tục mở rộng.</p></div>
+        <div class="card"><h3>🔧 Hậu mãi</h3><p>Bảo hành, bảo dưỡng và cung cấp linh kiện cho khách hàng.</p></div>
+      </div>
+      <p class="cta-row"><a class="btn small" href="#dai-ly">Tìm đại lý gần bạn</a></p>
+    </section>
+
+    <section id="dai-ly" class="section alt">
+      <h2>Tìm đại lý gần bạn</h2>
+      <p>Chọn tỉnh, thành phố để xem đại lý, xem thử và mua xe trực tiếp.</p>
+      <div class="dealer-filters">
+        <label>Tỉnh, thành phố
+          <select id="dealer-province"><option value="">Tất cả</option></select>
+        </label>
+        <label>Tìm theo tên hoặc địa chỉ
+          <input id="dealer-q" type="search" placeholder="Ví dụ: Cầu Giấy" autocomplete="off">
+        </label>
+      </div>
+      <p id="dealer-count" class="note" role="status" aria-live="polite"></p>
+      <div id="dealer-list" class="grid"></div>
     </section>
 
     <section id="san-pham" class="section">
@@ -64,22 +91,7 @@
       </div>
     </section>
 
-        <section id="dai-ly" class="section">
-      <h2>Tìm đại lý gần bạn</h2>
-      <p>Chọn tỉnh, thành phố để xem đại lý, xem thử và mua xe trực tiếp.</p>
-      <div class="dealer-filters">
-        <label>Tỉnh, thành phố
-          <select id="dealer-province"><option value="">Tất cả</option></select>
-        </label>
-        <label>Tìm theo tên hoặc địa chỉ
-          <input id="dealer-q" type="search" placeholder="Ví dụ: Cầu Giấy" autocomplete="off">
-        </label>
-      </div>
-      <p id="dealer-count" class="note" role="status" aria-live="polite"></p>
-      <div id="dealer-list" class="grid"></div>
-    </section>
-
-        <section id="tuyen-dai-ly" class="section alt">
+    <section id="tuyen-dai-ly" class="section">
       <div class="inner">
         <h2>Tuyển đại lý toàn quốc</h2>
         <p>TG đang mở rộng hệ thống đại lý tại các tỉnh, thành phố trên cả nước. Dù bạn là cá nhân hay doanh nghiệp, đã có hay chưa có cửa hàng, hãy để lại thông tin để chúng tôi liên hệ trao đổi.</p>
@@ -125,7 +137,8 @@
       </div>
     </section>
 
-    <section id="tu-van" class="section">
+    <section id="tu-van" class="section alt">
+      <div class="inner">
       <h2>Đăng ký tư vấn</h2>
       <p>Để lại thông tin, chúng tôi sẽ gọi lại trong vòng 24 giờ.</p>
       <form id="lead-form" novalidate>
@@ -159,9 +172,10 @@
         <button class="btn" type="submit">Gửi đăng ký</button>
         <p class="form-msg" role="status"></p>
       </form>
+      </div>
     </section>
 
-        <section id="tin-tuc" class="section">
+    <section id="tin-tuc" class="section">
       <h2>Tin tức về xe điện</h2>
       <p>Một số bài viết đáng đọc về lợi ích, môi trường và công nghệ xe điện từ các báo lớn.</p>
       <div id="news-list" class="grid"></div>
@@ -174,7 +188,7 @@
       <details><summary>Sạc một lần đi được bao xa?</summary><p>Tuỳ mẫu xe, khoảng 50–100 km mỗi lần sạc.</p></details>
       <details><summary>Sạc pin có tốn điện không?</summary><p>Một lần sạc đầy thường tốn khoảng 2–3 nghìn đồng.</p></details>
     </section>
-  </main>
+</main>
 
   <footer>© TG · Hotline: 0900 000 000 · contact@example.com</footer>
   <script src="main.js"></script>
