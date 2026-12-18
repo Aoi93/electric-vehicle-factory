@@ -3,11 +3,11 @@ const FORM_ENDPOINT = "https://eeoou3ycjo54gomwqjwc35e5cy0jldjx.lambda-url.ap-so
 
 // Danh sách xe. Giá và thông số chưa có nên để "Liên hệ"; thêm trường `specs: [...]` khi có dữ liệu thật.
 const PRODUCTS = [
-  { id: "ga-trang-hong", name: "Xe ga điện trắng hồng", img: "images/products/xe-1.webp", w: 756, h: 800 },
-  { id: "ga-xam-do", name: "Xe ga điện xám đỏ", img: "images/products/xe-2.webp", w: 800, h: 554 },
-  { id: "ga-trang", name: "Xe ga điện trắng", img: "images/products/xe-3.webp", w: 427, h: 424 },
-  { id: "ga-xam-mo", name: "Xe ga điện xám mờ", img: "images/products/xe-4.webp", w: 674, h: 800 },
-  { id: "the-thao-den-do", name: "Xe điện thể thao đen đỏ", img: "images/products/xe-5.webp", w: 800, h: 578 },
+  { id: "ga-den-nham-1", name: "Xe ga điện đen nhám 1", img: "images/products/den-nham-1.webp", w: 800, h: 875 },
+  { id: "ga-den-nham-2", name: "Xe ga điện đen nhám 2", img: "images/products/den-nham-2.webp", w: 800, h: 875 },
+  { id: "ga-den-nham-3", name: "Xe ga điện đen nhám 3", img: "images/products/den-nham-3.webp", w: 800, h: 875 },
+  { id: "ga-do-do", name: "Xe ga điện đỏ đô + túi da", img: "images/products/do-do.webp", w: 800, h: 875 },
+  { id: "ga-xam-nham", name: "Xe ga điện xám + túi da", img: "images/products/xam-nham.webp", w: 800, h: 875 },
 ];
 
 const list = document.getElementById("products");
@@ -21,7 +21,7 @@ for (const p of PRODUCTS) {
   thumb.className = "thumb";
   const img = document.createElement("img");
   img.src = p.img;
-  img.alt = p.name;
+  img.alt = `${p.name} tại showroom TG Bike`;
   img.width = p.w;
   img.height = p.h;
   img.loading = "lazy";
