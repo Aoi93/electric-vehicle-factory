@@ -67,6 +67,8 @@ footer{text-align:center;padding:2rem 1rem;background:var(--navy);color:#cbd5e1;
 .swatch-label{font-size:.9rem;color:#475569}
 .dealer-photo{width:100%;aspect-ratio:16/9;margin-bottom:.5rem;border-radius:12px;overflow:hidden;background:#e8eef8}
 .dealer-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.factory-photo{width:100%;aspect-ratio:1600/900;margin:1rem 0;border-radius:12px;overflow:hidden;background:#e8eef8}
+.factory-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .cta-row{margin:1.25rem 0 0}
 @media(max-width:900px){.nav nav{gap:.6rem}.nav nav a:not(.btn){font-size:.85rem}}
 #dealer-list{align-items:start}
