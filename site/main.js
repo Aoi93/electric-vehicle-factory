@@ -38,6 +38,7 @@ const PRODUCTS = [
     variants: [
       { id: "vc-co-dien-kem", label: "Kem", color: "#e7d6ab", src: "images/products/vc-co-dien-kem.webp" },
       { id: "vc-co-dien-do-do", label: "Đỏ đô", color: "#6e1f1f", src: "images/products/vc-co-dien-do-do.webp" },
+      { id: "vc-co-dien-dior", label: "Phiên bản Dior", color: "#e3d5b8", src: "images/products/vc-co-dien-dior.webp" },
     ],
   },
   {
