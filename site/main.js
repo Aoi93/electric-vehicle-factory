@@ -38,23 +38,20 @@ const PRODUCTS = [
     variants: [
       { id: "vc-co-dien-kem", label: "Kem", color: "#e7d6ab", src: "images/products/vc-co-dien-kem.webp" },
       { id: "vc-co-dien-do-do", label: "Đỏ đô", color: "#6e1f1f", src: "images/products/vc-co-dien-do-do.webp" },
-      {
-        id: "vc-co-dien-dior",
-        label: "Phiên bản Dior",
-        color: "#e3d5b8",
-        src: "images/products/vc-co-dien-dior.webp",
-        images: [
-          { src: "images/products/vc-co-dien-dior.webp" },
-          { src: "images/products/vc-co-dien-dior-model-1.webp" },
-          { src: "images/products/vc-co-dien-dior-model-2.webp" },
-        ],
-      },
     ],
   },
   {
     id: "co-dien-hong-pastel",
     name: "Xe ga điện cổ điển hồng pastel",
     images: [{ src: "images/products/hong-pastel.webp" }],
+  },
+  {
+    id: "co-dien-kem-vien-den",
+    name: "Xe ga điện cổ điển kem viền đen",
+    images: [
+      { src: "images/products/co-dien-kem-vien-den-1.webp" },
+      { src: "images/products/co-dien-kem-vien-den-2.webp" },
+    ],
   },
 ];
 
