@@ -22,6 +22,25 @@ const PRODUCTS = [
       { id: "ga-tui-da-xam", label: "Xám nhám", color: "#8a8d92", src: "images/products/xam-nham.webp" },
     ],
   },
+  {
+    id: "vc",
+    name: "Xe ga điện VC",
+    variants: [
+      { id: "vc-do-man", label: "Đỏ mận nhám", color: "#7a2140", src: "images/products/vc-do-man.webp" },
+      { id: "vc-trang", label: "Trắng", color: "#f2f2f2", src: "images/products/vc-trang.webp" },
+      { id: "vc-xam", label: "Xám", color: "#aab0b6", src: "images/products/vc-xam.webp" },
+      { id: "vc-hong-pastel", label: "Hồng pastel", color: "#e9a9b8", src: "images/products/vc-hong-pastel.webp" },
+    ],
+  },
+  {
+    id: "vc-co-dien",
+    name: "Xe ga điện VC cổ điển",
+    variants: [
+      { id: "vc-co-dien-kem", label: "Kem", color: "#e7d6ab", src: "images/products/vc-co-dien-kem.webp" },
+      { id: "vc-co-dien-do-do", label: "Đỏ đô", color: "#6e1f1f", src: "images/products/vc-co-dien-do-do.webp" },
+      { id: "vc-co-dien-hong", label: "Hồng phấn", color: "#d9a0ad", src: "images/products/hong-pastel.webp" },
+    ],
+  },
 ];
 
 const list = document.getElementById("products");
