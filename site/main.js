@@ -119,6 +119,8 @@ function makeCard(p) {
   if (p.variants) {
     const row = document.createElement("div");
     row.className = "swatches";
+    const dots = document.createElement("div");
+    dots.className = "swatch-dots";
     const label = document.createElement("span");
     label.className = "swatch-label";
     label.setAttribute("aria-live", "polite");
@@ -136,11 +138,11 @@ function makeCard(p) {
         label.textContent = `Màu: ${v.label}`;
         optionId = v.id;
         renderGallery(v.images, `${p.name} màu ${v.label}`);
-        row.querySelectorAll(".swatch").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        dots.querySelectorAll(".swatch").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       });
-      row.appendChild(b);
+      dots.appendChild(b);
     });
-    row.appendChild(label);
+    row.append(dots, label);
     card.appendChild(row);
   }
 
