@@ -38,7 +38,17 @@ const PRODUCTS = [
     variants: [
       { id: "vc-co-dien-kem", label: "Kem", color: "#e7d6ab", src: "images/products/vc-co-dien-kem.webp" },
       { id: "vc-co-dien-do-do", label: "Đỏ đô", color: "#6e1f1f", src: "images/products/vc-co-dien-do-do.webp" },
-      { id: "vc-co-dien-dior", label: "Phiên bản Dior", color: "#e3d5b8", src: "images/products/vc-co-dien-dior.webp" },
+      {
+        id: "vc-co-dien-dior",
+        label: "Phiên bản Dior",
+        color: "#e3d5b8",
+        src: "images/products/vc-co-dien-dior.webp",
+        images: [
+          { src: "images/products/vc-co-dien-dior.webp" },
+          { src: "images/products/vc-co-dien-dior-model-1.webp" },
+          { src: "images/products/vc-co-dien-dior-model-2.webp" },
+        ],
+      },
     ],
   },
   {
@@ -75,13 +85,20 @@ function makeCard(p) {
   h.textContent = p.name;
   card.append(thumb, h);
 
-  if (p.images && p.images.length > 1) {
-    const strip = document.createElement("div");
-    strip.className = "gallery";
-    p.images.forEach((im, i) => {
+  const strip = document.createElement("div");
+  strip.className = "gallery";
+
+  const renderGallery = (images, alt) => {
+    strip.replaceChildren();
+    if (!images || images.length < 2) {
+      strip.hidden = true;
+      return;
+    }
+    strip.hidden = false;
+    images.forEach((im, i) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.setAttribute("aria-label", `Xem ảnh ${i + 1} của ${p.name}`);
+      b.setAttribute("aria-label", `Xem ảnh ${i + 1} của ${alt}`);
       b.setAttribute("aria-pressed", String(i === 0));
       const t = document.createElement("img");
       t.src = im.src;
@@ -91,13 +108,16 @@ function makeCard(p) {
       t.loading = "lazy";
       b.appendChild(t);
       b.addEventListener("click", () => {
-        show(im.src, p.name);
+        show(im.src, alt);
         strip.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       });
       strip.appendChild(b);
     });
-    card.appendChild(strip);
-  }
+  };
+
+  if (p.images) renderGallery(p.images, p.name);
+  else if (p.variants) renderGallery(p.variants[0].images, `${p.name} màu ${p.variants[0].label}`);
+  card.appendChild(strip);
 
   if (p.variants) {
     const row = document.createElement("div");
@@ -118,6 +138,7 @@ function makeCard(p) {
         show(v.src, `${p.name} màu ${v.label}`);
         label.textContent = `Màu: ${v.label}`;
         optionId = v.id;
+        renderGallery(v.images, `${p.name} màu ${v.label}`);
         row.querySelectorAll(".swatch").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       });
       row.appendChild(b);
