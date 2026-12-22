@@ -1,10 +1,41 @@
-import { DynamoDBClient, PutItemCommand } from "@aws-sdk/client-dynamodb";
+import { DynamoDBClient, PutItemCommand, ConditionalCheckFailedException } from "@aws-sdk/client-dynamodb";
 import { SSMClient, GetParametersCommand } from "@aws-sdk/client-ssm";
 import { randomUUID } from "node:crypto";
 
 const ddb = new DynamoDBClient({});
 const ssm = new SSMClient({});
 const { TABLE_NAME, SSM_TOKEN, SSM_CHAT_ID } = process.env;
+
+const RATE_LIMIT_SECONDS = 60; // Một số điện thoại chỉ được gửi tối đa 1 lần mỗi khoảng này.
+
+// Chặn spam: ghi một item khoá theo số điện thoại, tự hết hạn qua TTL.
+// Nếu item đó còn tồn tại (chưa hết hạn) thì coi là gửi quá nhanh.
+async function checkRateLimit(phone) {
+  const now = Math.floor(Date.now() / 1000);
+  try {
+    await ddb.send(new PutItemCommand({
+      TableName: TABLE_NAME,
+      Item: {
+        id: { S: `ratelimit#${phone}` },
+        ttl: { N: String(now + RATE_LIMIT_SECONDS) },
+      },
+      ConditionExpression: "attribute_not_exists(id) OR #ttl < :now",
+      ExpressionAttributeNames: { "#ttl": "ttl" },
+      ExpressionAttributeValues: { ":now": { N: String(now) } },
+    }));
+    return true;
+  } catch (err) {
+    if (err instanceof ConditionalCheckFailedException) return false;
+    throw err;
+  }
+}
+
+// Tránh lưu thẳng HTML thô vào DB; escape để an toàn nếu sau này có nơi hiển thị lại ra trang web.
+const escapeHtml = (v) =>
+  String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Tin Zalo là văn bản thường, không phải HTML, nên giải mã lại cho nhân viên đọc đúng ký tự gốc.
+const unescapeHtml = (v) =>
+  String(v).replace(/&amp;|&lt;|&gt;|&quot;|&#39;/g, (e) => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" }[e]));
 
 // Cache theo container để không gọi SSM mỗi request.
 let zaloConf;
@@ -43,22 +74,24 @@ export const handler = async (event) => {
   const type = TYPES.includes(b.type) ? b.type : "tu-van";
   const lead = {
     type,
-    name: clean(b.name, 100),
+    name: escapeHtml(clean(b.name, 100)),
     phone: clean(b.phone, 15).replace(/[\s.\-]/g, ""),
     email: clean(b.email, 120),
-    note: clean(b.note, 500),
+    note: escapeHtml(clean(b.note, 500)),
   };
   if (type === "tu-van") {
     lead.product = clean(b.product, 40);
     lead.role = ROLES.includes(b.role) ? b.role : "khac";
   } else {
     lead.province = clean(b.province, 60);
-    lead.area = clean(b.area, 200);
+    lead.area = escapeHtml(clean(b.area, 200));
     lead.business = Object.keys(BUSINESS_LABEL).includes(b.business) ? b.business : "";
     if (!lead.province) return json(400, { error: "invalid input" });
   }
   if (!lead.name || !/^(0|\+84)\d{9,10}$/.test(lead.phone)) return json(400, { error: "invalid input" });
   if (lead.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) return json(400, { error: "invalid email" });
+
+  if (!(await checkRateLimit(lead.phone))) return json(429, { error: "too many requests" });
 
   const item = { id: randomUUID(), createdAt: new Date().toISOString(), ...lead };
   await ddb.send(new PutItemCommand({
@@ -71,22 +104,22 @@ export const handler = async (event) => {
     const text = (type === "dai-ly"
       ? [
           "🏪 Đăng ký làm ĐẠI LÝ",
-          `Tên: ${lead.name}`,
+          `Tên: ${unescapeHtml(lead.name)}`,
           `SĐT: ${lead.phone}`,
           lead.email && `Email: ${lead.email}`,
           `Tỉnh/Thành phố: ${lead.province}`,
-          lead.area && `Khu vực/địa chỉ dự kiến: ${lead.area}`,
+          lead.area && `Khu vực/địa chỉ dự kiến: ${unescapeHtml(lead.area)}`,
           lead.business && `Mặt bằng: ${BUSINESS_LABEL[lead.business]}`,
-          lead.note && `Ghi chú: ${lead.note}`,
+          lead.note && `Ghi chú: ${unescapeHtml(lead.note)}`,
         ]
       : [
           "🛵 Khách mới đăng ký tư vấn",
-          `Tên: ${lead.name}`,
+          `Tên: ${unescapeHtml(lead.name)}`,
           `SĐT: ${lead.phone}`,
           lead.email && `Email: ${lead.email}`,
           `Mẫu xe: ${lead.product}`,
           `Đối tượng: ${ROLE_LABEL[lead.role]}`,
-          lead.note && `Ghi chú: ${lead.note}`,
+          lead.note && `Ghi chú: ${unescapeHtml(lead.note)}`,
         ]
     ).filter(Boolean).join("\n");
     const res = await fetch(`https://bot-api.zaloplatforms.com/bot${token}/sendMessage`, {

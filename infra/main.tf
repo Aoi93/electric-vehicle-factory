@@ -59,6 +59,12 @@ resource "aws_dynamodb_table" "leads" {
     type = "S"
   }
 
+  # Dùng cho item chặn spam (id = "ratelimit#<phone>"); DynamoDB tự xoá sau khi hết hạn.
+  ttl {
+    attribute_name = "ttl"
+    enabled        = true
+  }
+
   point_in_time_recovery {
     enabled = false
   }
